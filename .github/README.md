@@ -10,6 +10,10 @@ A Pixel-style home screen for Android 8 and newer, built on [Lawnchair](https://
 2. Open the file. If Android asks, allow your browser to install apps.
 3. Go to Settings > Apps > Default apps > Home app and pick Stock Launcher.
 
+Play Protect may offer to scan the app first, because it hasn't seen it before.
+
+From January 2027 Google is [rolling out developer verification](https://developer.android.com/developer-verification) worldwide. Once it reaches your phone, an app from a developer who isn't registered needs Android's "advanced flow" (a one-time setup with a 24-hour wait) or an install over ADB. Hobbyists can register for free and share an app with up to 50 devices.
+
 Every push to `main` builds a new APK and puts it on the Releases page. It installs over the old one and keeps your home screen.
 
 ## Change it

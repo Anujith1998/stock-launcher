@@ -13,13 +13,16 @@ android {
         }
     }
 
-    // These replace the values that build.gradle sets.
+    // These replace the values that build.gradle sets. launcher_component is the app the drawer leaves out:
+    // this launcher itself.
     buildTypes {
         debug {
             resValue("string", "derived_app_name", "${brand['name']} (Debug)")
+            resValue("string", "launcher_component", "${brand['id']}.debug/app.lawnchair.LawnchairLauncher")
         }
         release {
             resValue("string", "derived_app_name", "${brand['name']}")
+            resValue("string", "launcher_component", "${brand['id']}/app.lawnchair.LawnchairLauncher")
         }
     }
 
