@@ -1,0 +1,77 @@
+name: Build the launcher
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+# A newer change replaces a build that is still running.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      # Without these secrets the build uses the public test key in brand/. See README.md.
+      - name: Use the private signing key if there is one
+        env:
+          KEYSTORE: ${{ secrets.KEYSTORE }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE" ]; then
+            echo "Signing with the public test key."
+            exit 0
+          fi
+          printf '%s' "$KEYSTORE" | base64 --decode > key.jks
+          {
+            printf 'storeFile=key.jks\n'
+            printf 'storePassword=%s\n' "$KEYSTORE_PASSWORD"
+            printf 'keyAlias=%s\n' "$KEY_ALIAS"
+            printf 'keyPassword=%s\n' "$KEY_PASSWORD"
+          } > keystore.properties
+          echo "Signing with the private key."
+
+      - name: Build the APK
+        run: ./gradlew --no-scan assembleLawnWithQuickstepGithubRelease
+
+      - name: Name the file
+        run: cp build/outputs/apk/lawnWithQuickstepGithub/release/*.apk StockLauncher.apk
+
+      - name: Keep a copy with this run
+        uses: actions/upload-artifact@v7
+        with:
+          name: StockLauncher
+          path: StockLauncher.apk
+
+      # Opening the Releases page on a phone is the easiest way to install a build.
+      - name: Put it on the Releases page
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release delete latest-build --yes --cleanup-tag || true
+          gh release create latest-build StockLauncher.apk \
+            --prerelease \
+            --target "$GITHUB_SHA" \
+            --title "Latest build (number $GITHUB_RUN_NUMBER)" \
+            --notes "Built from ${GITHUB_SHA::7}. Download StockLauncher.apk on your phone and open it to install."

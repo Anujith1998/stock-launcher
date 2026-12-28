@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Written by brand/set_name.py from lawnchair/res/values-en-rGB/strings.xml. Don't edit by hand.
+  Copyright 2021, Lawnchair. Licensed under the Apache License, Version 2.0.
+  Changed: the app's name.
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="managed_by_lawnchair">Managed by Stock Launcher</string>
+    <string name="accessibility_service_description">To lock your phone when performing a gesture, and to open Recents via gesture, Stock Launcher requires accessibility access.\n\nStock Launcher doesn\'t watch any user action, though the privilege to do so is required for all accessibility services. Stock Launcher discards any event sent by the system.\n\nIn order to lock your phone, or to open Recents, Stock Launcher uses the performGlobalAction Accessibility service.</string>
+    <string name="debug_restart_launcher">Restart Stock Launcher</string>
+    <string name="set_default_launcher_tip">To access shortcuts and additional features, set Stock Launcher as your default launcher</string>
+    <string name="smartspace_widget_toggle_description">At a Glance can be manually added to the home screen by placing the Stock Launcher widget</string>
+    <string name="dt2s_admin_hint">To use Double-Tap to Sleep, set Stock Launcher as a device admin app. Tap \"Open settings\", then tap \"Activate this device admin app.\"</string>
+    <string name="dt2s_a11y_hint">To use Double-Tap to Sleep, turn on the Stock Launcher accessibility service. Tap \"Open settings\", select \"Stock Launcher\" and turn on \"Use Stock Launcher.\"\n\nStock Launcher uses Accessibility\'s `performGlobalAction` method to perform this action. This is a sensitive permission that allows monitoring other apps. However, Stock Launcher is not configured for that functionality and receives no events.</string>
+    <string name="recents_a11y_hint">To use Open Recents, turn on the Stock Launcher accessibility service. Tap \"Open settings\", select \"Stock Launcher\" and turn on \"Use Stock Launcher.\"\n\nStock Launcher uses Accessibility\'s `performGlobalAction` method to perform this action. This is a sensitive permission that allows monitoring other apps. However, Stock Launcher is not configured for that functionality and receives no events.</string>
+    <string name="lawnchair_bug_report">Stock Launcher bug report</string>
+    <string name="quickswitch_ignored_warning">These settings will be ignored as Stock Launcher isn\'t set as the Recents provider</string>
+    <string name="warn_contact_permission_content">To search for contacts, grant contacts and phone permissions to Stock Launcher</string>
+    <string name="warn_files_permission_content">To search your files, grant storage permissions to Stock Launcher</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Written by brand/set_name.py from lawnchair/res/values-en-rCA/strings.xml. Don't edit by hand.
+  Copyright 2021, Lawnchair. Licensed under the Apache License, Version 2.0.
+  Changed: the app's name.
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="managed_by_lawnchair">Managed by Stock Launcher</string>
+    <string name="accessibility_service_description">To perform certain actions when you use a gesture, such as locking your phone, Stock Launcher requires accessibility access.\n\nStock Launcher doesn\'t watch your actions, though all accessibility services require this privilege. Stock Launcher discards any event sent by the system.\n\nTo lock your phone or open the Recents screen, Stock Launcher uses the performGlobalAction accessibility service.</string>
+    <string name="debug_restart_launcher">Restart Stock Launcher</string>
+    <string name="missing_usage_access_desc">To improve app suggestions, turn on usage access for <xliff:g id="name" example="Stock Launcher">%1$s</xliff:g></string>
+    <string name="set_default_launcher_tip">To access shortcuts and additional features, set Stock Launcher as your default launcher</string>
+    <string name="onboarding_open_settings_title">Set up Stock Launcher</string>
+    <string name="onboarding_major_upgrade_title">Meet the new Stock Launcher</string>
+    <string name="onboarding_welcome">Welcome to Stock Launcher!</string>
+    <string name="smartspace_widget_toggle_description">At a Glance can be added to the home screen with the Stock Launcher widget</string>
+    <string name="dt2s_admin_hint">To put the device to sleep, set Stock Launcher as a device admin app. Tap \"Open settings\", then tap \"Activate this device admin app.\"</string>
+    <string name="generic_a11y_hint">To %1$s, turn on the Stock Launcher accessibility service. Tap \"Open settings\", choose \"Stock Launcher\" and turn on \"Use Stock Launcher.\"</string>
+    <string name="generic_a11y_disclaimer">Stock Launcher uses Accessibility\'s `performGlobalAction` method to perform this action. This is a sensitive permission that allows monitoring other apps. However, Stock Launcher is not configured for that functionality and receives no events.</string>
+    <string name="lawnchair_bug_report">Stock Launcher bug report</string>
+    <string name="unfolded_grid_description">Stock Launcher pairs two pages together to fill the larger display</string>
+    <string name="quickswitch_ignored_warning">These settings will be ignored because Stock Launcher isn\'t set as the Recents screen provider</string>
+</resources>

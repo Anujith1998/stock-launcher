@@ -539,3 +539,6 @@ licensee {
     bundleAndroidAsset = true
     androidAssetReportPath = 'licenses.json'
 }
+
+// Added for Stock Launcher: its name, app ID, icon, texts, default settings and test key
+apply from: "brand/brand.gradle"
